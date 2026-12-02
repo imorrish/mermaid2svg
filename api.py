@@ -2,7 +2,7 @@
 
 Run with::
 
-    uvicorn mermaid2svg.api:app --host 0.0.0.0 --port 8000
+    uv run uvicorn mermaid2svg.api:app --host 0.0.0.0 --port 8000
 """
 
 from __future__ import annotations

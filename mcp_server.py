@@ -2,11 +2,11 @@
 
 Run over stdio (default)::
 
-    python -m mermaid2svg.mcp_server
+    uv run mermaid2svg-mcp
 
 or over HTTP::
 
-    python -m mermaid2svg.mcp_server --transport streamable-http
+    uv run mermaid2svg-mcp --transport streamable-http
 """
 
 from __future__ import annotations

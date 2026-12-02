@@ -2,7 +2,7 @@
 
 Run with::
 
-    python -m mermaid2svg.gradio_app
+    uv run mermaid2svg-gradio
 """
 
 from __future__ import annotations

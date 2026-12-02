@@ -17,13 +17,13 @@ d.save("azure_architecture.svg")
 ## Install
 
 ```bash
-pip install -r requirements.txt      # or: pip install -e ".[all]"
+uv sync --extra all
 ```
 
 ## 1. FastAPI REST web service
 
 ```bash
-uvicorn mermaid2svg.api:app --host 0.0.0.0 --port 8000   # or: mermaid2svg-api
+uv run uvicorn mermaid2svg.api:app --host 0.0.0.0 --port 8000   # or: uv run mermaid2svg-api
 ```
 
 Interactive docs at `http://localhost:8000/docs`. All render endpoints return `image/svg+xml`
@@ -46,7 +46,7 @@ curl -X POST localhost:8000/render/file -F file=@diagram.mmd -o diagram.svg
 ## 2. Gradio web app
 
 ```bash
-python -m mermaid2svg.gradio_app      # or: mermaid2svg-gradio
+uv run mermaid2svg-gradio
 ```
 
 Open `http://localhost:7860`, paste Mermaid source (or upload a `.mmd`/`.mermaid`/`.txt`/`.md` file),
@@ -55,8 +55,8 @@ click **Convert to SVG** to preview the diagram and download the SVG.
 ## 3. MCP server
 
 ```bash
-python -m mermaid2svg.mcp_server                                  # stdio (default)
-python -m mermaid2svg.mcp_server --transport streamable-http --port 8000
+uv run mermaid2svg-mcp                                  # stdio (default)
+uv run mermaid2svg-mcp --transport streamable-http --port 8000
 ```
 
 Tools:
@@ -72,8 +72,8 @@ Example client configuration (e.g. Claude Desktop / VS Code):
 {
   "mcpServers": {
     "mermaid2svg": {
-      "command": "python",
-      "args": ["-m", "mermaid2svg.mcp_server"],
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/mermaid2svg", "mermaid2svg-mcp"],
       "env": { "MERMAID2SVG_OUTPUT_DIR": "/path/to/output" }
     }
   }
@@ -91,6 +91,6 @@ Example client configuration (e.g. Claude Desktop / VS Code):
 ## Tests
 
 ```bash
-pip install -e ".[test]"
-pytest
+uv sync --extra all
+uv run pytest
 ```
